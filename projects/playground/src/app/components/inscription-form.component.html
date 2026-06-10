@@ -1,0 +1,76 @@
+<div class="container">
+  <h1>Angular Avancé !</h1>
+  <form #form="ngForm" [ngFormOptions]="{
+    updateOn: 'change',
+  }" (submit)="onSubmit(form)">
+    <input
+      ngModel="remy.lansade@hotmail.fr"
+      required
+      email
+      bannedEmail="remy.lansade@gmail.com"
+      uniqueEmail
+      #email="ngModel"
+      [class.is-invalid]="email.invalid && email.touched"
+      [class.is-valid]="email.valid && email.touched"
+      name="email"
+      type="email"
+      id="email"
+      class="form-control mb-2"
+      placeholder="Votre adresse email"
+    />
+    <p *ngIf="email.pending" class="text-info"><span class="spinner-border spinner-border-sm"></span>
+      L'adresse email est en cours de vérification</p>
+    <p *ngIf="email.touched && email.hasError('email')" class="invalid-feedback">
+      L'adresse email n'est pas valide</p>
+    <p *ngIf="email.touched && email.hasError('required')" class="invalid-feedback">
+      L'adresse email est obligatoire</p>
+    <p *ngIf="email.touched && email.hasError('bannedEmail')" class="invalid-feedback">
+      L'adresse email est interdite</p>
+    <p *ngIf="email.touched && email.hasError('uniqueEmail')" class="invalid-feedback">
+      L'adresse email est déjà utilisée</p>
+
+    <color-picker ngModel="green" [ngModelOptions]="{name: 'color'}" label="Votre couleur préférée" />
+
+    <div ngModelGroup="security" confirmPassword>
+      <input
+        ngModel
+        required
+        minlength="6"
+        #password="ngModel"
+
+        [class.is-invalid]="password.invalid && password.touched"
+        name="password"
+        type="password"
+        id="password"
+        class="form-control mb-2"
+        placeholder="Mot de passe"
+      />
+      <p *ngIf="password.touched && password.hasError('required')" class="invalid-feedback">
+        Le mot de passe est obligatoire</p>
+      <p *ngIf="password.touched && password.hasError('minlength')" class="invalid-feedback">
+        Le mot de passe doit contenir au moins 6 caractères</p>
+      <input
+        ngModel
+        required
+        minlength="6"
+        #confirm="ngModel"
+        [class.is-invalid]="confirm.invalid && confirm.touched"
+        type="password"
+        name="confirm"
+        id="confirm"
+        class="form-control mb-2"
+        placeholder="Confirmation du mot de passe"
+      />
+      <p *ngIf="confirm.touched && confirm.hasError('required')" class="invalid-feedback">
+      La confirmation du mot de passe est obligatoire</p>
+      <p *ngIf="confirm.touched && confirm.hasError('minlength')" class="invalid-feedback">
+      La confirmation du mot de passe doit contenir au moins 6 caractères</p>
+      <p *ngIf="confirm.touched && confirm.hasError('confirmPassword')" class="invalid-feedback">Les mots de passe ne correspondent pas</p>
+    </div>
+    <button class="btn btn-success" [disabled]="form.invalid">Inscription</button>
+  </form>
+  <hr>
+
+  <pre>{{ form.value | json }}</pre>
+  <p>Le formulaire est valide : {{ form.valid }}</p>
+</div>
